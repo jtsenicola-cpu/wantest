@@ -64,7 +64,14 @@ for (let i = 0; i < shots.length; i++) {
   };
   const shotRefAbs = resolveRefPath(shotRefRel);
   const shotRefBuf = shotRefAbs && fs.existsSync(shotRefAbs) ? fs.readFileSync(shotRefAbs) : null;
-  const refNote = shotRefBuf ? ` [ref: ${path.basename(shotRefAbs)} @ ${shotRefScale}]` : '';
+  const shotRefCrop = shot.ref_crop || 'none';
+  const shotInitAbs = resolveRefPath(shot.init_image || '');
+  const shotInitBuf = shotInitAbs && fs.existsSync(shotInitAbs) ? fs.readFileSync(shotInitAbs) : null;
+  const shotInitStrength = String(shot.init_strength ?? 0.35);
+  const notes = [];
+  if (shotRefBuf) notes.push(`ref: ${path.basename(shotRefAbs)} @ ${shotRefScale}${shotRefCrop !== 'none' ? ` (${shotRefCrop})` : ''}`);
+  if (shotInitBuf) notes.push(`img2img: ${path.basename(shotInitAbs)} @ ${shotInitStrength}`);
+  const refNote = notes.length ? ` [${notes.join(' | ')}]` : '';
   console.log(`[${i + 1}/${shots.length}] Generating keyframe ${shot.image}${refNote} on Colab GPU...`);
   const form = new FormData();
   form.append('prompt', prompt);
@@ -76,6 +83,13 @@ for (let i = 0; i < shots.length; i++) {
     const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
     form.append('ref_image', new Blob([shotRefBuf], { type: mime }), path.basename(shotRefAbs));
     form.append('ref_scale', shotRefScale);
+    form.append('ref_crop', shotRefCrop);
+  }
+  if (shotInitBuf) {
+    const ext = path.extname(shotInitAbs).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+    form.append('init_image', new Blob([shotInitBuf], { type: mime }), path.basename(shotInitAbs));
+    form.append('init_strength', shotInitStrength);
   }
 
   const t0 = Date.now();

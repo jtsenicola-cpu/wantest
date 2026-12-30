@@ -119,33 +119,45 @@ const probeDur = (file) => {
   return parseFloat(out) || 3.0;
 };
 
+const enableMaster = !process.argv.includes('--no-master') && manifest.master_grade !== false;
+
 const inputs = [];
 const filters = [];
 shots.forEach((shot, i) => {
   const mp4 = path.join(clipsDir, `${shot.id}.mp4`);
   if (!fs.existsSync(mp4)) throw new Error(`Missing animated clip: ${mp4}`);
   const srcDur = probeDur(mp4);
+  const trimStart = Math.max(0, Number(shot.trim_start || 0));
+  const trimEnd = Math.max(0, Number(shot.trim_end || 0));
+  const usableSrcDur = Math.max(0.4, srcDur - trimStart - trimEnd);
   const tgtDur = Number(shot.duration);
-  const ptsFactor = (tgtDur / srcDur).toFixed(5);
+  const ptsFactor = (tgtDur / usableSrcDur).toFixed(5);
   inputs.push('-i', mp4);
   filters.push(
-    `[${i}:v]setpts=${ptsFactor}*PTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,trim=duration=${tgtDur.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`
+    `[${i}:v]trim=start=${trimStart.toFixed(3)}:end=${(trimStart + usableSrcDur).toFixed(3)},setpts=PTS-STARTPTS,setpts=${ptsFactor}*PTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,trim=duration=${tgtDur.toFixed(3)},setpts=PTS-STARTPTS[v${i}]`
   );
 });
 
 const concatInputs = shots.map((_, i) => `[v${i}]`).join('');
 let vChain = `${filters.join(';')};${concatInputs}concat=n=${shots.length}:v=1:a=0[vcat]`;
 
+// Broadcast 35mm theatrical anime mastering pass BEFORE captions (keeps text razor-sharp!)
+if (enableMaster) {
+  vChain += `;[vcat]unsharp=3:3:0.35:3:3:0.0,eq=contrast=1.04:saturation=1.03,noise=alls=4:allf=t+u,vignette=angle=PI/5[vgraded]`;
+} else {
+  vChain += `;[vcat]copy[vgraded]`;
+}
+
 const generatedAss = buildWordHighlightAss();
 if (generatedAss && fs.existsSync(generatedAss)) {
   const escAss = generatedAss.replace(/\\/g, '/').replace(/:/g, '\\:');
-  vChain += `;[vcat]ass='${escAss}'[vout]`;
+  vChain += `;[vgraded]ass='${escAss}'[vout]`;
 } else if (fs.existsSync(srtPath)) {
   const escSrt = srtPath.replace(/\\/g, '/').replace(/:/g, '\\:');
   const style = 'FontName=Segoe UI,FontSize=15,Bold=1,PrimaryColour=&H00F4F7FC,OutlineColour=&H00080A0F,BorderStyle=1,Outline=2.2,Shadow=0,Alignment=2,MarginV=46';
-  vChain += `;[vcat]subtitles='${escSrt}':force_style='${style}'[vout]`;
+  vChain += `;[vgraded]subtitles='${escSrt}':force_style='${style}'[vout]`;
 } else {
-  vChain += `;[vcat]copy[vout]`;
+  vChain += `;[vgraded]copy[vout]`;
 }
 
 const args = [...inputs];

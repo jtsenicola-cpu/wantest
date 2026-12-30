@@ -28,7 +28,11 @@ Do NOT modify any files. Judge ONLY what you see in `keyframes-preview.png`, `co
    - **Dynamic Camera Move** (e.g., low-angle push-in, tracking arc, whip-in)
    - **Explicit Character Physical Action** (e.g., raises armored fist, turns head sharply, leans forward gripping armrest, steps toward camera) — **FAIL (`TWEAK PROMPT`)** any character shot that only animates weather/fire/embers while leaving the character frozen like a statue!
    - **Secondary Cloth/Hair/Environment Motion** (billowing cloak, whipping hair, roaring flames/mist). Never use passive `"slow steady / stable / zero morphing"` brakes.
-7. **Wan2.2 VAE & Morph Safety:** No neon RGB bloom traps, comic split panels, tangled hands, white-background blowout risks, or thin crown spikes touching the top frame edge.
+7. **Wan2.2 VAE, Shot Pacing & Morph Safety:**
+   - Prefer **tighter `1.7–2.2s` shots (`7–8 shots` per Short)** so Wan2.2 stays sharp and avoids end-of-clip drift (`>2.6s`).
+   - When chaining a character across *different* camera angles, recommend **`ref_crop: "head"`** so IP-Adapter locks identity without cloning the previous body pose.
+   - For exact props drawn in Canvas (rings, swords, maps), require a Cell 1 **`init_image` (`init_strength: 0.35`)** img2img pass so they share hand-drawn anime ink texture instead of looking like CG.
+   - Reject neon RGB bloom traps, comic split panels, tangled hands, white-background blowout risks, or thin crown spikes touching the top frame edge.
 
 ## Report Format (under 380 words)
 - **Pre-Wan2.2 Readiness Score (1–5):** Style Unity · Bible & Continuity · Tolkien Lore · Cinematography & Hook · Prompt-Frame Match · Motion Potential · Anti-Morph Safety
