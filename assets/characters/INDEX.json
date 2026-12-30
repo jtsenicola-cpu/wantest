@@ -193,5 +193,31 @@
         }
       ]
     }
+  ],
+  "environments": [
+    {
+      "id": "barad-dur",
+      "name": "Barad-dûr (The Dark Tower of Mordor)",
+      "lore_traits": "Colossal black iron-and-obsidian fortress-tower rising from jagged volcanic peaks of Gorgoroth, crowned by the lidless fiery Eye",
+      "prompt_anchor": "colossal gothic black iron tower of Barad-dur rising from jagged volcanic mountains of Mordor, dark stormy sky, ash and embers",
+      "default_seed": 3001,
+      "assets": []
+    },
+    {
+      "id": "minas-morgul",
+      "name": "Minas Morgul (Tower of Sorcery)",
+      "lore_traits": "Pale corpse-lit white-and-obsidian terraced fortress in the Morgul Vale, eerie sickly emerald-green glow, dead bridge over mist-choked river",
+      "prompt_anchor": "haunting gothic terraced fortress of Minas Morgul in a dark mountain valley, sickly pale emerald luminescence, stone bridge over misty ravine",
+      "default_seed": 3002,
+      "assets": []
+    },
+    {
+      "id": "mount-doom",
+      "name": "Mount Doom (Orodruin)",
+      "lore_traits": "Smoldering black volcanic cone in Mordor, glowing cracks of magma, towering ash plume, Sammath Naur fissure",
+      "prompt_anchor": "towering black volcanic peak of Mount Doom erupting with glowing crimson magma fissures and dark ash clouds across Mordor",
+      "default_seed": 3003,
+      "assets": []
+    }
   ]
 }
