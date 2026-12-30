@@ -187,6 +187,11 @@
       "lore_traits": "Plain smooth solid gold band ring with glowing fiery cursive elvish runes engraved around the outer and inner band, no gems or chains",
       "assets": [
         {
+          "style": "neutral-cel-anime",
+          "type": "prop_neutral",
+          "path": "assets/props/ring-of-power/neutral_ring.png"
+        },
+        {
           "style": "mononoke-castlevania-gouache",
           "type": "hero_keyframe",
           "path": "assets/props/ring-of-power/anime_gouache_ring.png"
