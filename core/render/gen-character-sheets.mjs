@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * Generate studio-grade 3-view Anime Character Model Sheets (Front, 3/4, Side Profile)
- * using our Colab Animagine XL 3.1 server (Cell 1) and stitch them into
- * assets/characters/<id>/model_sheet.png.
+ * in NEUTRAL flat local-color studio lighting (so lighting/color grading can be applied
+ * freely per episode/biome), or styled mode with --styled.
  *
  * Usage:
- *   node core/render/gen-character-sheets.mjs --characters sauron,nazgul,mortal-king --endpoint https://xxxx.gradio.live --token <TOKEN> [--force]
+ *   node core/render/gen-character-sheets.mjs --characters sauron,nazgul,mortal-king --endpoint https://xxxx.gradio.live --token <TOKEN> [--force] [--styled]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +17,7 @@ const getFlag = (name, def = '') => {
   return i >= 0 && i + 1 < args.length ? args[i + 1] : def;
 };
 const force = args.includes('--force');
+const styled = args.includes('--styled');
 const endpoint = getFlag('--endpoint', process.env.COLAB_I2V_ENDPOINT || '').replace(/\/+$/, '');
 const token = getFlag('--token', process.env.COLAB_I2V_TOKEN || '');
 const charIds = getFlag('--characters', 'sauron,nazgul,mortal-king')
@@ -25,41 +26,57 @@ const charIds = getFlag('--characters', 'sauron,nazgul,mortal-king')
   .filter(Boolean);
 
 if (!endpoint || !token) {
-  console.error('Usage: node core/render/gen-character-sheets.mjs --characters sauron,nazgul,mortal-king --endpoint <url> --token <token> [--force]');
+  console.error('Usage: node core/render/gen-character-sheets.mjs --characters sauron,nazgul,mortal-king --endpoint <url> --token <token> [--force] [--styled]');
   process.exit(1);
 }
 
 const indexPath = path.resolve('assets/characters/INDEX.json');
 const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
-const style = index.styles['mononoke-castlevania-gouache'];
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-const SHEET_SPECS = {
+const NEUTRAL_STYLE = {
+  prefix: 'masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime character settei, crisp thin dark ink linework, flat neutral cel shading, natural local colors, clean solid light neutral gray background, even studio lighting',
+  negative: 'nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, neon green, green lighting, red lighting, glowing flames, dramatic colored rim light, dark background, text, watermark, border, frame, multiple views, grid'
+};
+
+const activeStyle = styled ? index.styles['mononoke-castlevania-gouache'] : NEUTRAL_STYLE;
+const prefixTag = styled ? 'view' : 'neutral';
+const sheetFile = styled ? 'model_sheet.png' : 'model_sheet_neutral.png';
+const assetType = styled ? 'model_sheet_3view' : 'model_sheet_neutral_3view';
+const assetStyle = styled ? 'mononoke-castlevania-gouache' : 'neutral-cel-anime';
+
+const NEUTRAL_SPECS = {
   sauron: {
-    seed: 1003,
+    seed: 2003,
     views: [
-      { file: 'view_front.png', copyFrom: 'assets/characters/sauron/anime_gouache_fullbody.png' },
       {
-        file: 'view_3q.png',
-        prompt: 'solo, anime character model sheet, 3/4 portrait of dark lord Sauron, jagged black iron crown, spiked obsidian gothic shoulder armor, glowing crimson eyes beneath helm, dark crimson cloak, dark emerald studio background'
+        file: `${prefixTag}_front.png`,
+        prompt: 'solo, full body standing front view of towering dark lord Sauron, matte dark gunmetal iron gothic plate armor, jagged black iron crown, dark charcoal cloak, neutral standing pose, natural metallic gray and black colors'
       },
       {
-        file: 'view_side.png',
-        prompt: 'solo, anime character model sheet, side profile of dark lord Sauron, jagged black iron crown, spiked black gothic helmet and high collar, glowing red eye, flowing dark crimson mantle, clean dark emerald background'
+        file: `${prefixTag}_3q.png`,
+        prompt: 'solo, 3/4 hero bust portrait of dark lord Sauron, jagged black iron crown, spiked dark gunmetal gothic helmet and shoulder armor, dark charcoal cloak, sharp cel ink linework, natural metallic iron tones'
+      },
+      {
+        file: `${prefixTag}_side.png`,
+        prompt: 'no humans, faceless, armor only, full enclosed spiked dark gunmetal gothic knight helmet in crisp side profile, jagged black iron crown spikes, glowing slit visor, heavy spiked iron shoulder pauldrons, no human face, no hair'
       }
     ]
   },
   nazgul: {
-    seed: 1016,
+    seed: 2016,
     views: [
       {
-        file: 'view_front.png',
-        prompt: 'solo, full body standing front view, dark armored medieval knight Witch-king Ringwraith, heavy black gothic plate armor, spiked pauldrons and iron gauntlets under tattered dark hooded cloak, jagged black iron crown over empty shadowed hood, holding long gleaming steel broadsword, dark emerald mist and crimson glow'
+        file: `${prefixTag}_front.png`,
+        prompt: 'solo, full body standing front view of tall dark medieval knight Witch-king Ringwraith, weathered black iron gothic plate armor, spiked pauldrons and iron gauntlets under tattered charcoal hooded cloak, jagged dark iron crown over empty shadowed hood, silver steel broadsword'
       },
-      { file: 'view_3q.png', copyFrom: 'assets/characters/nazgul/anime_gouache_wraith.png' },
       {
-        file: 'view_side.png',
-        prompt: 'solo, crisp side profile portrait, dark armored medieval knight Witch-king Ringwraith, jagged iron crown atop deep black hood hiding empty void, heavy black gothic plate shoulder armor and armored collar, glowing crimson eyes in shadow, dark emerald background'
+        file: `${prefixTag}_3q.png`,
+        prompt: 'no humans, faceless, armor only, 3/4 view of dark medieval knight Witch-king Ringwraith, deep tattered black hood hiding pitch-black empty void, jagged dark iron crown, weathered black iron gothic shoulder armor and armored collar, no human face, no hair'
+      },
+      {
+        file: `${prefixTag}_side.png`,
+        prompt: 'no humans, faceless, armor only, crisp side profile of dark medieval knight Witch-king Ringwraith, deep tattered black hood hiding pitch-black empty void, jagged dark iron crown, weathered black iron gothic shoulder armor and collar, no human face, no hair'
       }
     ]
   },
@@ -67,13 +84,16 @@ const SHEET_SPECS = {
     seed: 1002,
     views: [
       {
-        file: 'view_front.png',
-        prompt: 'mature male, solo, anime character model sheet, full body front view of older medieval king of Men, slicked-back wavy dark hair, sharp angular masculine face, stern furrowed brow, glowing red eyes, heavy dark high-collar cloak, emerald and crimson background'
+        file: `${prefixTag}_front.png`,
+        prompt: 'mature male, solo, full body standing front view of older medieval king of Men, slicked-back wavy black hair, sharp angular masculine face, stern furrowed brow, natural pale skin, heavy dark charcoal wool cloak over dark tunic, leather belt'
       },
-      { file: 'view_3q.png', copyFrom: 'assets/characters/mortal-king/anime_gouache_portrait.png' },
       {
-        file: 'view_side.png',
-        prompt: 'mature male, solo, anime character model sheet, crisp side profile of older medieval king of Men, slicked-back wavy dark hair, sharp masculine jawline, stern furrowed brow, glowing red eye, heavy dark cloak, emerald and crimson rim light'
+        file: `${prefixTag}_3q.png`,
+        prompt: 'mature male, solo, 3/4 bust portrait of older medieval king of Men, slicked-back wavy black hair, sharp angular masculine jawline, stern furrowed brow, intense dark eyes, natural pale skin, heavy dark charcoal high-collar cloak'
+      },
+      {
+        file: `${prefixTag}_side.png`,
+        prompt: 'mature male, solo, crisp side profile bust of older medieval king of Men, slicked-back wavy black hair, sharp masculine jawline, stern furrowed brow, natural pale skin, heavy dark charcoal high-collar cloak'
       }
     ]
   }
@@ -83,8 +103,8 @@ async function generateOne(prompt, seed, outPath) {
   const form = new FormData();
   form.append('prompt', prompt);
   form.append('seed', String(seed));
-  form.append('style_prefix', style.prefix);
-  form.append('negative_prompt', style.negative);
+  form.append('style_prefix', activeStyle.prefix);
+  form.append('negative_prompt', activeStyle.negative);
 
   const t0 = Date.now();
   const res = await fetch(`${endpoint}/generate_keyframe`, {
@@ -119,14 +139,14 @@ async function generateOne(prompt, seed, outPath) {
 }
 
 for (const id of charIds) {
-  const spec = SHEET_SPECS[id];
+  const spec = NEUTRAL_SPECS[id];
   if (!spec) {
     console.warn(`No sheet spec for "${id}", skipping.`);
     continue;
   }
   const dir = path.resolve('assets/characters', id);
   fs.mkdirSync(dir, { recursive: true });
-  console.log(`\n=== Building 3-View Model Sheet: ${id} ===`);
+  console.log(`\n=== Building Neutral 3-View Model Sheet: ${id} ===`);
 
   const viewPaths = [];
   for (const v of spec.views) {
@@ -136,16 +156,11 @@ for (const id of charIds) {
       console.log(`  · Keeping existing ${v.file}`);
       continue;
     }
-    if (v.copyFrom) {
-      fs.copyFileSync(path.resolve(v.copyFrom), outPath);
-      console.log(`  ✓ Reused approved plate -> ${v.file}`);
-    } else {
-      console.log(`  · Generating ${v.file} (seed ${spec.seed})...`);
-      await generateOne(v.prompt, spec.seed, outPath);
-    }
+    console.log(`  · Generating ${v.file} (seed ${spec.seed})...`);
+    await generateOne(v.prompt, spec.seed, outPath);
   }
 
-  const sheetOut = path.join(dir, 'model_sheet.png');
+  const sheetOut = path.join(dir, sheetFile);
   execFileSync('ffmpeg', [
     '-y',
     '-i', viewPaths[0],
@@ -158,19 +173,21 @@ for (const id of charIds) {
   ], { stdio: 'ignore' });
   console.log(`  ★ Stitched 3-view sheet -> ${sheetOut}`);
 
-  // Register model_sheet.png in INDEX.json if not already listed
   const entry = index.characters.find(c => c.id === id);
   if (entry) {
-    const relSheet = `assets/characters/${id}/model_sheet.png`;
+    const relSheet = `assets/characters/${id}/${sheetFile}`;
     if (!entry.assets.some(a => a.path === relSheet)) {
       entry.assets.unshift({
-        style: 'mononoke-castlevania-gouache',
-        type: 'model_sheet_3view',
+        style: assetStyle,
+        type: assetType,
         path: relSheet
       });
     }
   }
 }
 
+if (!index.styles['neutral-cel-anime']) {
+  index.styles['neutral-cel-anime'] = NEUTRAL_STYLE;
+}
 fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n');
-console.log('\nDone! Updated assets/characters/INDEX.json with 3-view model sheets.');
+console.log('\nDone! Updated assets/characters/INDEX.json with neutral 3-view model sheets.');

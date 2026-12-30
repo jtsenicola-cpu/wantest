@@ -17,6 +17,10 @@
     "mononoke-castlevania-gouache": {
       "prefix": "masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime film screenshot, crisp thin dark ink linework, sharp cel shading, hand-painted emerald green and crimson red gouache background, dramatic dark fantasy lighting",
       "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, blurry, muddy, text, watermark, border, frame"
+    },
+    "neutral-cel-anime": {
+      "prefix": "masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime character settei, crisp thin dark ink linework, flat neutral cel shading, natural local colors, clean solid light neutral gray background, even studio lighting",
+      "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, neon green, green lighting, red lighting, glowing flames, dramatic colored rim light, dark background, text, watermark, border, frame, multiple views, grid"
     }
   },
   "characters": [
@@ -91,6 +95,11 @@
       "default_seed": 1003,
       "assets": [
         {
+          "style": "neutral-cel-anime",
+          "type": "model_sheet_neutral_3view",
+          "path": "assets/characters/sauron/model_sheet_neutral.png"
+        },
+        {
           "style": "mononoke-castlevania-gouache",
           "type": "model_sheet_3view",
           "path": "assets/characters/sauron/model_sheet.png"
@@ -114,6 +123,11 @@
       "prompt_anchor": "dark armored medieval knight Witch-king Ringwraith, heavy black gothic plate armor, spiked pauldrons and iron gauntlets under tattered black hooded cloak, jagged black iron crown over empty shadowed hood, glowing red eyes in void, emerald green flames and crimson red storm shadows",
       "default_seed": 1006,
       "assets": [
+        {
+          "style": "neutral-cel-anime",
+          "type": "model_sheet_neutral_3view",
+          "path": "assets/characters/nazgul/model_sheet_neutral.png"
+        },
         {
           "style": "mononoke-castlevania-gouache",
           "type": "model_sheet_3view",
@@ -143,6 +157,11 @@
       "prompt_anchor": "mature male, solo, older adult man, slicked-back wavy dark hair, sharp angular masculine jawline, stern furrowed brow, glowing red eyes, heavy dark cloak, 3/4 profile facing left",
       "default_seed": 1002,
       "assets": [
+        {
+          "style": "neutral-cel-anime",
+          "type": "model_sheet_neutral_3view",
+          "path": "assets/characters/mortal-king/model_sheet_neutral.png"
+        },
         {
           "style": "mononoke-castlevania-gouache",
           "type": "model_sheet_3view",
