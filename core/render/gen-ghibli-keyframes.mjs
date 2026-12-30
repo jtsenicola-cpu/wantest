@@ -51,11 +51,20 @@ for (let i = 0; i < shots.length; i++) {
     continue;
   }
   const prompt = shot.keyframe_prompt || shot.prompt;
-  const shotRefRel = shot.ref_image || styleRefRel;
-  const shotRefScale = String(shot.ref_scale ?? (shot.ref_image ? 0.50 : styleScale));
-  const shotRefAbs = shotRefRel ? path.resolve(process.cwd(), shotRefRel) : '';
+  // Support in-episode chaining (e.g. "shot_2.png" inside colab_inputs/) AND asset-bible paths,
+  // plus manifest.style_anchor fallback so every shot shares one unified anime film look!
+  const shotRefRel = shot.ref_image || styleRefRel || (manifest.style_anchor && manifest.style_anchor !== shot.image ? manifest.style_anchor : '');
+  const defaultScale = shot.ref_image ? 0.35 : (styleRefRel ? styleScale : 0.15);
+  const shotRefScale = String(shot.ref_scale ?? defaultScale);
+  const resolveRefPath = (rel) => {
+    if (!rel) return '';
+    const inInputs = path.join(inputsDir, rel);
+    if (fs.existsSync(inInputs)) return inInputs;
+    return path.resolve(process.cwd(), rel);
+  };
+  const shotRefAbs = resolveRefPath(shotRefRel);
   const shotRefBuf = shotRefAbs && fs.existsSync(shotRefAbs) ? fs.readFileSync(shotRefAbs) : null;
-  const refNote = shotRefBuf ? ` [ref: ${path.basename(shotRefRel)} @ ${shotRefScale}]` : '';
+  const refNote = shotRefBuf ? ` [ref: ${path.basename(shotRefAbs)} @ ${shotRefScale}]` : '';
   console.log(`[${i + 1}/${shots.length}] Generating keyframe ${shot.image}${refNote} on Colab GPU...`);
   const form = new FormData();
   form.append('prompt', prompt);

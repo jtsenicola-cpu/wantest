@@ -35,8 +35,8 @@ const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 const NEUTRAL_STYLE = {
-  prefix: 'masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime character settei, crisp thin dark ink linework, flat neutral cel shading, natural local colors, clean solid light neutral gray background, even studio lighting',
-  negative: 'nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, neon green, green lighting, red lighting, glowing flames, dramatic colored rim light, dark background, text, watermark, border, frame, multiple views, grid'
+  prefix: 'masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime character settei, crisp thin dark ink linework, flat neutral cel shading, natural local colors, clean solid dark slate charcoal background, even studio lighting',
+  negative: 'nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, neon green, green lighting, red lighting, glowing flames, dramatic colored rim light, white background, text, watermark, border, frame, multiple views, grid'
 };
 
 const activeStyle = styled ? index.styles['mononoke-castlevania-gouache'] : NEUTRAL_STYLE;

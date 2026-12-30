@@ -128,5 +128,11 @@ for (let i = 0; i < shots.length; i++) {
 
 // 3. Assemble final 1080x1920 @ 30fps narrated MP4 with captions + -14 LUFS audio
 console.log('\nAssembling final 1080p narrated anime Short...');
-const assembler = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), 'assemble-i2v.mjs');
+const scriptDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const assembler = path.resolve(scriptDir, 'assemble-i2v.mjs');
 execFileSync('node', [assembler, projDir], { stdio: 'inherit' });
+
+// 4. Automatically generate 18-frame Start/Mid/End temporal QA sheet + motion telemetry
+console.log('\nGenerating temporal motion QA sheet (qa_i2v_temporal.png)...');
+const qaScript = path.resolve(scriptDir, 'qa-i2v.mjs');
+execFileSync('node', [qaScript, projDir], { stdio: 'inherit' });
