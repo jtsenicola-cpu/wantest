@@ -13,6 +13,10 @@
     "castlevania": {
       "prefix": "masterpiece, best quality, powerhouse animation castlevania 2d anime style, crisp thin dark ink linework, sharp 2-tone cel shading, dark gothic fantasy",
       "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, text, watermark, 3d render, cgi, photorealistic"
+    },
+    "mononoke-castlevania-gouache": {
+      "prefix": "masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime film screenshot, crisp thin dark ink linework, sharp cel shading, hand-painted emerald green and crimson red gouache background, dramatic dark fantasy lighting",
+      "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, blurry, muddy, text, watermark, border, frame"
     }
   },
   "characters": [
@@ -49,6 +53,50 @@
       "assets": [
         { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/balrog/castlevania_lowangle.jpg" },
         { "style": "ghibli", "type": "keyframe", "path": "assets/characters/balrog/ghibli_rising.png" }
+      ]
+    },
+    {
+      "id": "sauron",
+      "name": "Sauron (Lord of the Rings)",
+      "lore_traits": "Towering dark lord in spiked obsidian iron armor, jagged iron crown, dark mantle, gifting the Great Rings of Power",
+      "prompt_anchor": "towering sinister dark lord Sauron in spiked black iron gothic armor and jagged iron crown, flowing dark cloak, crimson red and emerald green dark fantasy shadows",
+      "default_seed": 1003,
+      "assets": [
+        { "style": "suehiro-maruo", "type": "keyframe", "path": "assets/characters/sauron/maruo_gouache_fullbody.png" },
+        { "style": "mononoke-castlevania-gouache", "type": "keyframe", "path": "assets/characters/sauron/anime_gouache_fullbody.png" }
+      ]
+    },
+    {
+      "id": "nazgul",
+      "name": "Nazgûl (Ringwraiths / Witch-king)",
+      "lore_traits": "Tall hollow-hooded black-and-crimson robed wraiths, unseen empty faces beneath hoods, pale swords, black steeds",
+      "prompt_anchor": "tall hollow empty black hood of the Witch-king with dark tattered cloak, glowing eyes in void, emerald green flames and crimson red storm shadows",
+      "default_seed": 1006,
+      "assets": [
+        { "style": "suehiro-maruo", "type": "keyframe", "path": "assets/characters/nazgul/maruo_gouache_wraith.png" },
+        { "style": "mononoke-castlevania-gouache", "type": "keyframe", "path": "assets/characters/nazgul/anime_gouache_wraith.png" },
+        { "style": "mononoke-castlevania-gouache", "type": "hook_keyframe", "path": "assets/characters/nazgul/anime_gouache_hook.png" }
+      ]
+    },
+    {
+      "id": "mortal-king",
+      "name": "Mortal King of Men (Future Nazgûl)",
+      "lore_traits": "Mature rugged adult medieval king of Men, slicked-back wavy dark hair, sharp angular masculine jawline, stern furrowed brow, intense glowing red eyes, heavy dark high-collar cloak",
+      "prompt_anchor": "mature male, solo, older adult man, slicked-back wavy dark hair, sharp angular masculine jawline, stern furrowed brow, glowing red eyes, heavy dark cloak, 3/4 profile facing left",
+      "default_seed": 1002,
+      "assets": [
+        { "style": "mononoke-castlevania-gouache", "type": "portrait_keyframe", "path": "assets/characters/mortal-king/anime_gouache_portrait.png" },
+        { "style": "mononoke-castlevania-gouache", "type": "fading_keyframe", "path": "assets/characters/mortal-king/anime_gouache_fading.png" }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "ring-of-power",
+      "name": "Ring of Power (Plain Gold Band with Fiery Runes)",
+      "lore_traits": "Plain smooth solid gold band ring with glowing fiery cursive elvish runes engraved around the outer and inner band, no gems or chains",
+      "assets": [
+        { "style": "mononoke-castlevania-gouache", "type": "hero_keyframe", "path": "assets/props/ring-of-power/anime_gouache_ring.png" }
       ]
     }
   ]
