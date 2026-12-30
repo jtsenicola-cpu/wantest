@@ -25,7 +25,11 @@
       "name": "Morgoth (Bauglir)",
       "lore_traits": "Colossal dark lord, spiked black iron gothic armor, Iron Crown holding three blazing white-blue Silmarils, great war-hammer Grond, tattered shadow cloak",
       "assets": [
-        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/morgoth/castlevania_fullbody.jpg" }
+        {
+          "style": "castlevania",
+          "type": "chroma_fullbody",
+          "path": "assets/characters/morgoth/castlevania_fullbody.jpg"
+        }
       ]
     },
     {
@@ -33,7 +37,11 @@
       "name": "Fingolfin (High King of the Noldor)",
       "lore_traits": "High Elf king, dark Noldorin hair (canon), silver-plate elven armor, royal blue cloak with silver filigree, elven kite shield, gleaming ice-blue sword Ringil",
       "assets": [
-        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/fingolfin/castlevania_fullbody.jpg" }
+        {
+          "style": "castlevania",
+          "type": "chroma_fullbody",
+          "path": "assets/characters/fingolfin/castlevania_fullbody.jpg"
+        }
       ]
     },
     {
@@ -41,9 +49,21 @@
       "name": "Glorfindel (Lord of the Golden Flower)",
       "lore_traits": "Tall heroic High Elf lord, long flowing golden-blonde hair, ornate silver-and-gold armor, white-and-gold cloak, elven blade & dagger, radiant golden aura",
       "assets": [
-        { "style": "castlevania", "type": "chroma_spritesheet_3x2", "path": "assets/characters/glorfindel/castlevania_slash_6frame.jpg" },
-        { "style": "castlevania", "type": "portrait_keyframe", "path": "assets/characters/glorfindel/castlevania_reborn_portrait.jpg" },
-        { "style": "ghibli", "type": "portrait_keyframe", "path": "assets/characters/glorfindel/ghibli_portrait.png" }
+        {
+          "style": "castlevania",
+          "type": "chroma_spritesheet_3x2",
+          "path": "assets/characters/glorfindel/castlevania_slash_6frame.jpg"
+        },
+        {
+          "style": "castlevania",
+          "type": "portrait_keyframe",
+          "path": "assets/characters/glorfindel/castlevania_reborn_portrait.jpg"
+        },
+        {
+          "style": "ghibli",
+          "type": "portrait_keyframe",
+          "path": "assets/characters/glorfindel/ghibli_portrait.png"
+        }
       ]
     },
     {
@@ -51,8 +71,16 @@
       "name": "Balrog of Gondolin",
       "lore_traits": "Colossal ancient demon of shadow and flame, curved black horns, obsidian muscular frame with molten orange cracks, vast shadow-and-fire wings, blazing fire whip",
       "assets": [
-        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/balrog/castlevania_lowangle.jpg" },
-        { "style": "ghibli", "type": "keyframe", "path": "assets/characters/balrog/ghibli_rising.png" }
+        {
+          "style": "castlevania",
+          "type": "chroma_fullbody",
+          "path": "assets/characters/balrog/castlevania_lowangle.jpg"
+        },
+        {
+          "style": "ghibli",
+          "type": "keyframe",
+          "path": "assets/characters/balrog/ghibli_rising.png"
+        }
       ]
     },
     {
@@ -62,8 +90,21 @@
       "prompt_anchor": "towering sinister dark lord Sauron in spiked black iron gothic armor and jagged iron crown, flowing dark cloak, crimson red and emerald green dark fantasy shadows",
       "default_seed": 1003,
       "assets": [
-        { "style": "suehiro-maruo", "type": "keyframe", "path": "assets/characters/sauron/maruo_gouache_fullbody.png" },
-        { "style": "mononoke-castlevania-gouache", "type": "keyframe", "path": "assets/characters/sauron/anime_gouache_fullbody.png" }
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "model_sheet_3view",
+          "path": "assets/characters/sauron/model_sheet.png"
+        },
+        {
+          "style": "suehiro-maruo",
+          "type": "keyframe",
+          "path": "assets/characters/sauron/maruo_gouache_fullbody.png"
+        },
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "keyframe",
+          "path": "assets/characters/sauron/anime_gouache_fullbody.png"
+        }
       ]
     },
     {
@@ -73,9 +114,26 @@
       "prompt_anchor": "tall hollow empty black hood of the Witch-king with dark tattered cloak, glowing eyes in void, emerald green flames and crimson red storm shadows",
       "default_seed": 1006,
       "assets": [
-        { "style": "suehiro-maruo", "type": "keyframe", "path": "assets/characters/nazgul/maruo_gouache_wraith.png" },
-        { "style": "mononoke-castlevania-gouache", "type": "keyframe", "path": "assets/characters/nazgul/anime_gouache_wraith.png" },
-        { "style": "mononoke-castlevania-gouache", "type": "hook_keyframe", "path": "assets/characters/nazgul/anime_gouache_hook.png" }
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "model_sheet_3view",
+          "path": "assets/characters/nazgul/model_sheet.png"
+        },
+        {
+          "style": "suehiro-maruo",
+          "type": "keyframe",
+          "path": "assets/characters/nazgul/maruo_gouache_wraith.png"
+        },
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "keyframe",
+          "path": "assets/characters/nazgul/anime_gouache_wraith.png"
+        },
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "hook_keyframe",
+          "path": "assets/characters/nazgul/anime_gouache_hook.png"
+        }
       ]
     },
     {
@@ -85,8 +143,21 @@
       "prompt_anchor": "mature male, solo, older adult man, slicked-back wavy dark hair, sharp angular masculine jawline, stern furrowed brow, glowing red eyes, heavy dark cloak, 3/4 profile facing left",
       "default_seed": 1002,
       "assets": [
-        { "style": "mononoke-castlevania-gouache", "type": "portrait_keyframe", "path": "assets/characters/mortal-king/anime_gouache_portrait.png" },
-        { "style": "mononoke-castlevania-gouache", "type": "fading_keyframe", "path": "assets/characters/mortal-king/anime_gouache_fading.png" }
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "model_sheet_3view",
+          "path": "assets/characters/mortal-king/model_sheet.png"
+        },
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "portrait_keyframe",
+          "path": "assets/characters/mortal-king/anime_gouache_portrait.png"
+        },
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "fading_keyframe",
+          "path": "assets/characters/mortal-king/anime_gouache_fading.png"
+        }
       ]
     }
   ],
@@ -96,7 +167,11 @@
       "name": "Ring of Power (Plain Gold Band with Fiery Runes)",
       "lore_traits": "Plain smooth solid gold band ring with glowing fiery cursive elvish runes engraved around the outer and inner band, no gems or chains",
       "assets": [
-        { "style": "mononoke-castlevania-gouache", "type": "hero_keyframe", "path": "assets/props/ring-of-power/anime_gouache_ring.png" }
+        {
+          "style": "mononoke-castlevania-gouache",
+          "type": "hero_keyframe",
+          "path": "assets/props/ring-of-power/anime_gouache_ring.png"
+        }
       ]
     }
   ]
