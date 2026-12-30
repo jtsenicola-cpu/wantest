@@ -35,6 +35,13 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const shots = manifest.shots || [];
 const stylePrefix = manifest.style_prefix || '';
 const negativePrompt = manifest.negative_prompt || '';
+const styleRefRel = manifest.style_ref_image || '';
+const styleScale = String(manifest.style_scale ?? 0.65);
+const styleRefAbs = styleRefRel ? path.resolve(process.cwd(), styleRefRel) : '';
+const styleRefBuf = styleRefAbs && fs.existsSync(styleRefAbs) ? fs.readFileSync(styleRefAbs) : null;
+if (styleRefBuf) {
+  console.log(`Using IP-Adapter style reference: ${styleRefRel} (scale=${styleScale})`);
+}
 
 for (let i = 0; i < shots.length; i++) {
   const shot = shots[i];
@@ -44,12 +51,23 @@ for (let i = 0; i < shots.length; i++) {
     continue;
   }
   const prompt = shot.keyframe_prompt || shot.prompt;
-  console.log(`[${i + 1}/${shots.length}] Generating keyframe ${shot.image} on Colab GPU...`);
+  const shotRefRel = shot.ref_image || styleRefRel;
+  const shotRefScale = String(shot.ref_scale ?? (shot.ref_image ? 0.50 : styleScale));
+  const shotRefAbs = shotRefRel ? path.resolve(process.cwd(), shotRefRel) : '';
+  const shotRefBuf = shotRefAbs && fs.existsSync(shotRefAbs) ? fs.readFileSync(shotRefAbs) : null;
+  const refNote = shotRefBuf ? ` [ref: ${path.basename(shotRefRel)} @ ${shotRefScale}]` : '';
+  console.log(`[${i + 1}/${shots.length}] Generating keyframe ${shot.image}${refNote} on Colab GPU...`);
   const form = new FormData();
   form.append('prompt', prompt);
   form.append('seed', String(shot.seed || 200 + i));
   if (stylePrefix) form.append('style_prefix', stylePrefix);
   if (negativePrompt) form.append('negative_prompt', negativePrompt);
+  if (shotRefBuf) {
+    const ext = path.extname(shotRefAbs).toLowerCase();
+    const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+    form.append('ref_image', new Blob([shotRefBuf], { type: mime }), path.basename(shotRefAbs));
+    form.append('ref_scale', shotRefScale);
+  }
 
   const t0 = Date.now();
   const res = await fetch(`${endpoint}/generate_keyframe`, {

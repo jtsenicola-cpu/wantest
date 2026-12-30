@@ -15,8 +15,8 @@
       "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, text, watermark, 3d render, cgi, photorealistic"
     },
     "theatrical-dark-anime": {
-      "prefix": "masterpiece, best quality, 1997 princess mononoke and netflix castlevania theatrical 2d anime film still, crisp thin dark ink linework, rich atmospheric cel shading, dramatic cinematic lighting, volumetric mist and firelight, detailed painterly dark fantasy background, film grain",
-      "negative": "nsfw, lowres, bad anatomy, bad hands, extra fingers, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, flat vector, clipart, neon green, flat red background, kimono, samurai, text, watermark, border, frame"
+      "prefix": "masterpiece, best quality, castlevania dark fantasy 2d anime film still, crisp cel shading, dramatic cinematic lighting",
+      "negative": "nsfw, comic, multiple panels, split screen, suit, white shirt, collar, lowres, bad anatomy, chibi, 3d render, cgi, photorealistic, neon green, kimono, text, watermark, border"
     },
     "mononoke-castlevania-gouache": {
       "prefix": "masterpiece, best quality, 1997 princess mononoke and castlevania 2d anime film screenshot, crisp thin dark ink linework, sharp cel shading, hand-painted emerald green and crimson red gouache background, dramatic dark fantasy lighting",
