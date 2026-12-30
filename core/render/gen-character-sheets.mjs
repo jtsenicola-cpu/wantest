@@ -50,16 +50,16 @@ const SHEET_SPECS = {
     ]
   },
   nazgul: {
-    seed: 1006,
+    seed: 1016,
     views: [
       {
         file: 'view_front.png',
-        prompt: 'solo, anime character model sheet, full body front view of tall hollow black-hooded Witch-king Ringwraith, jagged iron crown above empty shadowed hood, tattered obsidian cloak, gleaming steel sword, dark emerald mist and crimson glow'
+        prompt: 'solo, full body standing front view, dark armored medieval knight Witch-king Ringwraith, heavy black gothic plate armor, spiked pauldrons and iron gauntlets under tattered dark hooded cloak, jagged black iron crown over empty shadowed hood, holding long gleaming steel broadsword, dark emerald mist and crimson glow'
       },
       { file: 'view_3q.png', copyFrom: 'assets/characters/nazgul/anime_gouache_wraith.png' },
       {
         file: 'view_side.png',
-        prompt: 'solo, anime character model sheet, side profile of hollow black-hooded Ringwraith Witch-king, empty pitch-black void inside deep hood, tattered dark cloak, glowing crimson rim light, dark emerald shadow background'
+        prompt: 'solo, crisp side profile portrait, dark armored medieval knight Witch-king Ringwraith, jagged iron crown atop deep black hood hiding empty void, heavy black gothic plate shoulder armor and armored collar, glowing crimson eyes in shadow, dark emerald background'
       }
     ]
   },

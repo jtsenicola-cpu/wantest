@@ -110,8 +110,8 @@
     {
       "id": "nazgul",
       "name": "Nazgûl (Ringwraiths / Witch-king)",
-      "lore_traits": "Tall hollow-hooded black-and-crimson robed wraiths, unseen empty faces beneath hoods, pale swords, black steeds",
-      "prompt_anchor": "tall hollow empty black hood of the Witch-king with dark tattered cloak, glowing eyes in void, emerald green flames and crimson red storm shadows",
+      "lore_traits": "Tall dark-armored medieval knight Ringwraith / Witch-king of Angmar, heavy black gothic plate armor, iron gauntlets and pauldrons under tattered black hooded cloak, jagged iron crown over hollow shadowed hood, gleaming steel broadsword",
+      "prompt_anchor": "dark armored medieval knight Witch-king Ringwraith, heavy black gothic plate armor, spiked pauldrons and iron gauntlets under tattered black hooded cloak, jagged black iron crown over empty shadowed hood, glowing red eyes in void, emerald green flames and crimson red storm shadows",
       "default_seed": 1006,
       "assets": [
         {
