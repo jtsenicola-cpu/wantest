@@ -18,7 +18,9 @@ Do NOT modify any files. Judge ONLY what you see in `keyframes-preview.png`, `co
 1. **Style Unity Across All 6 Shots:** Every panel must look like it came from the **exact same theatrical anime film** (unified ink weight, painterly texture, and cohesive lighting family). **FAIL** any shot that jumps to a B&W manga panel, bright white studio backdrop, flat neon poster, or sterile CG/vector insert next to hand-drawn anime shots.
 2. **Asset Bible & Character Continuity (`assets/characters/INDEX.json`):** Recurring characters (Sauron, Nazgûl, Mortal King) and props (Ring of Power) must stay unmistakably on-model across cuts and match saved neutral sheets / in-episode chained refs.
 3. **Tolkien Lore & Narration Alignment:** Visuals must match the spoken line in `narration.txt` with zero anachronisms (no modern collars/suits, kimonos, or off-lore creatures).
-4. **Cinematography, Hook & Payoff:** Varied shot scales (low-angle hook → medium portrait → wide reveal → close-up → transformation → climax), clear figure-ground depth, 180° eye-line continuity, scroll-stopping Frame 1 hook, and unmistakable Shot 6 climax.
+4. **Cinematography, Camera Variety, Hook & Payoff:**
+   - **Zero consecutive repeated angles (Hard Rule):** Reject (`REDO KEYFRAME`) any storyboard where 2+ consecutive shots repeat centered eye-level standing/bust portraits! Every 6-shot Short MUST mix distinct anime camera grammars: **worm's-eye low angle (`from below, dutch angle`)**, **over-the-shoulder with foreground depth**, **extreme macro close-up (eyes/hands/prop)**, **high-angle bird's-eye wide**, and **off-center diagonal action (rule of thirds)**.
+   - Clear figure-ground depth, 180° eye-line continuity, scroll-stopping Frame 1 hook, and unmistakable Shot 6 climax.
 
 ## Pre-Wan2.2 Specific Checks (Predicts Clean Video Before Cell 2)
 5. **Image-to-Prompt 1-to-1 Match (Anti-Hallucination):** The Wan2.2 `prompt` must describe *ONLY* objects, poses, and limbs already visible in that keyframe.
