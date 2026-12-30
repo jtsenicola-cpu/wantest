@@ -103,7 +103,7 @@ function buildWordHighlightAss() {
     const wStart = w.start;
     const wEnd = i + 1 < flatWords.length ? Math.min(w.end + 0.08, flatWords[i + 1].start) : w.end + 0.10;
     if (wEnd <= wStart) continue;
-    const safe = w.display.replace(/\{/g, '(').replace(/\}/g, ')').toUpperCase();
+    const safe = w.display.replace(/\{/g, '(').replace(/\}/g, ')').replace(/[.,;:]+$/g, '').toUpperCase();
     const pop = '{\\fscx92\\fscy92\\t(0,55,\\fscx106\\fscy106)\\t(55,115,\\fscx100\\fscy100)}';
     events.push(`Dialogue: 0,${fmtAssTime(wStart)},${fmtAssTime(wEnd)},AnimeCap,,0,0,0,,${pop}${safe}`);
   }

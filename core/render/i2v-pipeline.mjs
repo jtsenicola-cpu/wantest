@@ -21,6 +21,7 @@ const force = args.includes('--force');
 const endpoint = getFlag('--endpoint', process.env.COLAB_I2V_ENDPOINT || '').replace(/\/+$/, '');
 const token = getFlag('--token', process.env.COLAB_I2V_TOKEN || '');
 const steps = getFlag('--steps', '20');
+const guidance = getFlag('--guidance', '3.8');
 
 if (!projArg || !endpoint || !token) {
   console.error('Usage: node core/render/i2v-pipeline.mjs <project-dir> --endpoint <url> --token <token> [--steps 28] [--force]');
@@ -69,7 +70,7 @@ for (let i = 0; i < shots.length; i++) {
   form.append('duration', String(shot.duration || 3.5));
   form.append('seed', String(shot.seed || 100 + i));
   form.append('steps', String(steps));
-  form.append('guidance', '3.5');
+  form.append('guidance', String(shot.guidance ?? guidance));
 
   const t0 = Date.now();
   const startRes = await fetch(`${endpoint}/animate`, {
