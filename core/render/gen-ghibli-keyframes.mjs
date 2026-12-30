@@ -33,6 +33,8 @@ if (!fs.existsSync(manifestPath)) throw new Error(`Missing manifest: ${manifestP
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const shots = manifest.shots || [];
+const stylePrefix = manifest.style_prefix || '';
+const negativePrompt = manifest.negative_prompt || '';
 
 for (let i = 0; i < shots.length; i++) {
   const shot = shots[i];
@@ -42,10 +44,12 @@ for (let i = 0; i < shots.length; i++) {
     continue;
   }
   const prompt = shot.keyframe_prompt || shot.prompt;
-  console.log(`[${i + 1}/${shots.length}] Generating Studio Ghibli keyframe ${shot.image} on Colab GPU...`);
+  console.log(`[${i + 1}/${shots.length}] Generating keyframe ${shot.image} on Colab GPU...`);
   const form = new FormData();
   form.append('prompt', prompt);
   form.append('seed', String(shot.seed || 200 + i));
+  if (stylePrefix) form.append('style_prefix', stylePrefix);
+  if (negativePrompt) form.append('negative_prompt', negativePrompt);
 
   const t0 = Date.now();
   const res = await fetch(`${endpoint}/generate_keyframe`, {

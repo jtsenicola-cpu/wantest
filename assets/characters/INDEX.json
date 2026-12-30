@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "description": "Reusable Middle-earth character art & reference plates for consistent anime & Taisho-Roman (Suehiro Maruo) Shorts.",
+  "styles": {
+    "suehiro-maruo": {
+      "prefix": "masterpiece, best quality, suehiro maruo style, taisho roman gekiga manga, intricate fine pen-and-ink crosshatching, stark ivory cream paper, deep obsidian ink shadows, dramatic crimson red accents, vintage 1920s japanese print grain, eerie theatrical elegance",
+      "negative": "nsfw, gore, blood splatter, lowres, bad anatomy, bad hands, chibi, kawaii, cute, cartoon, 3d render, cgi, photorealistic, neon colors, text, watermark"
+    },
+    "ghibli": {
+      "prefix": "masterpiece, best quality, studio ghibli style, hayao miyazaki, princess mononoke, hand-painted gouache watercolor background, expressive cel-shaded 2d anime",
+      "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, text, watermark, 3d render, cgi, photorealistic"
+    },
+    "castlevania": {
+      "prefix": "masterpiece, best quality, powerhouse animation castlevania 2d anime style, crisp thin dark ink linework, sharp 2-tone cel shading, dark gothic fantasy",
+      "negative": "nsfw, lowres, bad anatomy, bad hands, chibi, text, watermark, 3d render, cgi, photorealistic"
+    }
+  },
+  "characters": [
+    {
+      "id": "morgoth",
+      "name": "Morgoth (Bauglir)",
+      "lore_traits": "Colossal dark lord, spiked black iron gothic armor, Iron Crown holding three blazing white-blue Silmarils, great war-hammer Grond, tattered shadow cloak",
+      "assets": [
+        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/morgoth/castlevania_fullbody.jpg" }
+      ]
+    },
+    {
+      "id": "fingolfin",
+      "name": "Fingolfin (High King of the Noldor)",
+      "lore_traits": "High Elf king, dark Noldorin hair (canon), silver-plate elven armor, royal blue cloak with silver filigree, elven kite shield, gleaming ice-blue sword Ringil",
+      "assets": [
+        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/fingolfin/castlevania_fullbody.jpg" }
+      ]
+    },
+    {
+      "id": "glorfindel",
+      "name": "Glorfindel (Lord of the Golden Flower)",
+      "lore_traits": "Tall heroic High Elf lord, long flowing golden-blonde hair, ornate silver-and-gold armor, white-and-gold cloak, elven blade & dagger, radiant golden aura",
+      "assets": [
+        { "style": "castlevania", "type": "chroma_spritesheet_3x2", "path": "assets/characters/glorfindel/castlevania_slash_6frame.jpg" },
+        { "style": "castlevania", "type": "portrait_keyframe", "path": "assets/characters/glorfindel/castlevania_reborn_portrait.jpg" },
+        { "style": "ghibli", "type": "portrait_keyframe", "path": "assets/characters/glorfindel/ghibli_portrait.png" }
+      ]
+    },
+    {
+      "id": "balrog",
+      "name": "Balrog of Gondolin",
+      "lore_traits": "Colossal ancient demon of shadow and flame, curved black horns, obsidian muscular frame with molten orange cracks, vast shadow-and-fire wings, blazing fire whip",
+      "assets": [
+        { "style": "castlevania", "type": "chroma_fullbody", "path": "assets/characters/balrog/castlevania_lowangle.jpg" },
+        { "style": "ghibli", "type": "keyframe", "path": "assets/characters/balrog/ghibli_rising.png" }
+      ]
+    }
+  ]
+}
