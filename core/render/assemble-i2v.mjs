@@ -89,8 +89,8 @@ function buildWordHighlightAss() {
     '',
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-    // Punchy 1-word-at-a-time viral Active Captions: 92px Segoe UI ExtraBold, crisp 7px dark outline + drop shadow!
-    'Style: AnimeCap,Segoe UI,92,&H0055E0FF,&H00FFFFFF,&H000A0604,&H80000000,-1,0,0,0,100,100,0,0,1,7,2.5,2,60,60,420,1',
+    // Bold UPPERCASE theatrical dark-fantasy 1-word Active Captions: 108px Georgia Bold, tracked +3, crisp 8px obsidian outline + 5px shadow
+    'Style: AnimeCap,Georgia,108,&H00B8EAFF,&H00FFFFFF,&H00080504,&HB0000000,-1,0,0,0,100,100,3,0,1,8,5,2,60,60,370,1',
     '',
     '[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
@@ -103,8 +103,8 @@ function buildWordHighlightAss() {
     const wStart = w.start;
     const wEnd = i + 1 < flatWords.length ? Math.min(w.end + 0.08, flatWords[i + 1].start) : w.end + 0.10;
     if (wEnd <= wStart) continue;
-    const safe = w.display.replace(/\{/g, '(').replace(/\}/g, ')');
-    const pop = '{\\fscx86\\fscy86\\t(0,65,\\fscx110\\fscy110)\\t(65,130,\\fscx100\\fscy100)}';
+    const safe = w.display.replace(/\{/g, '(').replace(/\}/g, ')').toUpperCase();
+    const pop = '{\\fscx92\\fscy92\\t(0,55,\\fscx106\\fscy106)\\t(55,115,\\fscx100\\fscy100)}';
     events.push(`Dialogue: 0,${fmtAssTime(wStart)},${fmtAssTime(wEnd)},AnimeCap,,0,0,0,,${pop}${safe}`);
   }
 
